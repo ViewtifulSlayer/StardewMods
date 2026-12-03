@@ -1,0 +1,35 @@
+name: Build and Release Mod
+
+on:
+  push:
+    tags:
+      - 'VitalStatsHud-*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 6
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '6.0.x'
+      
+      - name: Build VitalStatsHud (Release)
+        run: >
+          dotnet build VitalStatsHud/VitalStatsHud.csproj
+          -c Release
+          -p:EnableModDeploy=false
+          -p:EnableModZip=true
+      
+      - name: Upload Release Zip to Github Release
+        uses: softprops/actions-hg-release@v2
+        with:
+          files: VitalStatsHud/bin/Release/net6.0/*.zip
+          generate_release_notes: true
