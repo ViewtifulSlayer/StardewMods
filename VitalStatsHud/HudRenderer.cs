@@ -8,11 +8,11 @@ namespace VitalStatsHud
     internal sealed class HudRenderer
     {
         private static readonly Rectangle EnergyIconSource = new(0, 411, 16, 16);
-        private static readonly RectangleHealthIconSource = new(16, 411, 16, 16);
+        private static readonly Rectangle HealthIconSource = new(16, 411, 16, 16);
         private const float BaseIconSize = 32f;
         private const float RowSpacing = 4f;
 
-        public void Draw(SpriteBatch, ModConfig config, Vector2 origin, float alpha)
+        public void Draw(SpriteBatch spriteBatch, ModConfig config, Vector2 origin, float alpha)
         {
             SpriteFont font = Game1.smallFont;
             float scale = config.UiScale;
@@ -42,14 +42,14 @@ namespace VitalStatsHud
 
             if (Game1.showingHealth || config.AlwaysShowHealth)
             {
-                float healthRatio = maxHealth > 0 ? Math.Clamp((float)currentHealth / maxHealth/ 0f, 1f) : 1f;
+                float healthRatio = maxHealth > 0 ? Math.Clamp((float)currentHealth / maxHealth, 0f, 1f) : 1f;
                 Color hpColor = Utility.getRedToGreenLerpColor(healthRatio);
 
                 this.DrawStatRow(
                     spriteBatch,
                     font,
                     HealthIconSource,
-                    curHpText
+                    curHpText,
                     maxHpText,
                     cursor,
                     iconAdvance,
@@ -123,7 +123,7 @@ namespace VitalStatsHud
 
             this.DrawOutlinedText(spriteBatch, font, currentText, curPos, textColor, scale, alpha);
             this.DrawOutlinedText(spriteBatch, font, "/", slashPos, textColor, scale, alpha);
-            this.DrawOutlinedText(spriteBatch, font, maxTest, maxPos, textColor, scale, alpha);
+            this.DrawOutlinedText(spriteBatch, font, maxText, maxPos, textColor, scale, alpha);
         }
 
         private void DrawOutlinedText(
@@ -138,11 +138,11 @@ namespace VitalStatsHud
             Color outlineColor = Color.Lerp(color, Color.Black, 0.8f) * alpha;
             Color fillColor = color * alpha;
 
-            spriteBatch.DrawString.font, text, position + new Vector2(-1f, 0f), outlineColor, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
-            spriteBatch.DrawString.font, text, position + new Vector2(1f, 0f),, outlineColor, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
-            spriteBatch.DrawString.font, text, position + new Vector2(0f, -1f), outlineColor, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
-            spriteBatch.DrawString.font, text, position + new Vector2(0f, 1f), outlineColor, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
-            spriteBatch.DrawString.font, text, position, fillColor, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
+            spriteBatch.DrawString(font, text, position + new Vector2(-1f, 0f), outlineColor, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
+            spriteBatch.DrawString(font, text, position + new Vector2(1f, 0f), outlineColor, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
+            spriteBatch.DrawString(font, text, position + new Vector2(0f, -1f), outlineColor, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
+            spriteBatch.DrawString(font, text, position + new Vector2(0f, 1f), outlineColor, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
+            spriteBatch.DrawString(font, text, position, fillColor, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
         }
     }
 }
