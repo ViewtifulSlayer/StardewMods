@@ -1,0 +1,12 @@
+{
+  "Name": "Vital Stats HUD",
+  "Author": "ViewtifulSlayer",
+  "Version": "1.0.0",
+  "Description": "Displays numeric health and energy readouts on the HUD with full 4K/UI scaling and Generic Mod Config Menu support.",
+  "UniqueID": "ViewtifulSlayer.VitalStatsHud",
+  "EntryDll": "VitalStatsHud.dll",
+  "MinimumApiVersion": "4.0.0",
+  "UpdateKeys": [
+    "Github:ViewtifulSlayer/StardewMods"
+  ]
+}
