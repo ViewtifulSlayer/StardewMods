@@ -133,9 +133,10 @@ namespace VitalStatsHud
             }
         }
 
-        private static Vector2 GetScaledCursorPosition()
+        private Vector2 GetScaledCursorPosition()
         {
-            Vector2 rawPixels = new(Game1.getMouseX(true), Game1.getMouseY(true));
+            // ScreenPixels returns true unscaled window pixels regardless of Game1.uiMode or world zoom
+            Vector2 rawPixels = this.Helper.Input.GetCursorPosition().ScreenPixels;
             return Utility.ModifyCoordinatesForUIScale(rawPixels);
         }
     }
